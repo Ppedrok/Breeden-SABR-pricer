@@ -5,15 +5,14 @@ from scipy.integrate import trapezoid
 
 def implied_vol(K, T, f, alpha, beta, rho, gamma):
     K = np.array(K).flatten()
-    # Evitiamo divisioni per zero se K == f
+    
     z = (gamma / alpha) * ((f * K)**((1.0 - beta) / 2.0)) * np.log(f / K)
     
-    # x(z) con protezione per Rho e logaritmi
-    # Usiamo nan_to_num per gestire i casi limite
+    
     temp = np.sqrt(1.0 - 2.0 * rho * z + z**2) + z - rho
     x_z = np.log(temp / (1.0 - rho))
     
-    # Se z è quasi 0 (ATM), z/x_z tende a 1
+    
     z_over_xz = np.where(np.abs(z) < 1e-7, 1.0, z / x_z)
     
     A = alpha / ((f * K)**((1.0 - beta) / 2.0) * (
